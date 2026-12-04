@@ -65,6 +65,12 @@ fetch(URL_API).then(function(r){return r.json()}).then(function(d){if(d&&d.total
 f.addEventListener('submit',function(ev){e.textContent='';
 var digits=String(f.whatsapp.value||'').replace(/\D/g,'');
 if(digits.length<10){ev.preventDefault();e.textContent='Confira o WhatsApp com DDD.';return}
-sent=true;b.disabled=true;b.textContent='Enviando...'});
-fr.addEventListener('load',function(){if(!sent)return;f.hidden=true;document.getElementById('ok').hidden=false;window.scrollTo(0,0)});
+sent=true;b.disabled=true;b.textContent='Enviando...';clearTimeout(tm);tm=setTimeout(function(){if(sent)fail()},30000)});
+var tm=null;
+function fail(){sent=false;b.disabled=false;b.textContent='Quero me inscrever';e.textContent='Não foi possível confirmar sua inscrição. Verifique sua conexão e tente de novo.'}
+window.addEventListener('message',function(ev){var d=ev.data;if(!sent||!d||!d.ifma)return;clearTimeout(tm);sent=false;var r=d.ifma;
+if(r.ok){f.hidden=true;document.getElementById('ok').hidden=false;window.scrollTo(0,0)}
+else if(r.full){f.hidden=true;document.getElementById('full').hidden=false;window.scrollTo(0,0)}
+else if(r.error==='dados'){sent=false;b.disabled=false;b.textContent='Quero me inscrever';e.textContent='Confira seu nome e WhatsApp com DDD.'}
+else fail()});
 </script></main></body></html>
