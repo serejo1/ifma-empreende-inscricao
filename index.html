@@ -26,7 +26,7 @@ small{display:block;color:var(--mut);margin-top:16px;text-align:center}
 </style></head><body><main>
 <span class="tag">Intech Cursos &middot; Empregabilidade</span>
 <h1>IFMA Empreende</h1>
-<p class="lead">Inscreva-se para participar. Vagas limitadas.</p>
+<p class="lead">Inscreva-se para participar. 30 vagas.</p>
 <div class="dates">
 <div><b>Quarta, 09/12</b><span>15h às 17h</span></div>
 <div><b>Sexta, 11/12</b><span>15h às 17h</span></div>
@@ -42,12 +42,14 @@ small{display:block;color:var(--mut);margin-top:16px;text-align:center}
 <button id="b" type="submit">Quero me inscrever</button>
 <div class="msg err" id="e"></div>
 </form>
+<div class="ok" id="full" hidden><h2>Vagas esgotadas</h2><p>As 30 vagas já foram preenchidas.</p></div>
 <div class="ok" id="ok" hidden><h2>Inscrição registrada!</h2><p>Nos vemos nos encontros do IFMA Empreende.</p></div>
 <small>Intech Cursos</small>
 <script>
 var URL_API='https://script.google.com/macros/s/AKfycbwLeLZzP93SyJio-8r_e-to4mfKaGkvToVe7jnEX7Gh-7PHz3mWEQEZgiZEjuPDcoj4NA/exec';
 var f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e'),fr=document.getElementById('fr'),sent=false;
 f.action=URL_API;
+fetch(URL_API).then(function(r){return r.json()}).then(function(d){if(d&&d.total>=30){f.hidden=true;document.getElementById('full').hidden=false}}).catch(function(){});
 f.addEventListener('submit',function(ev){e.textContent='';
 var digits=String(f.whatsapp.value||'').replace(/\D/g,'');
 if(digits.length<10){ev.preventDefault();e.textContent='Confira o WhatsApp com DDD.';return}
