@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>IFMA Empreende | Inscrição</title>
+<style>
+:root{--bg:#0b0b0f;--card:#15151c;--ink:#f4f4f6;--mut:#9a9aa8;--ac:#7c5cff;--line:#2a2a36}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:28px 18px 48px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:32px;line-height:1.1;margin:8px 0 6px}
+p.lead{color:var(--mut);margin:0 0 20px}
+.dates{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:22px}
+.dates div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dates div:last-child{border:0}.dates b{font-weight:600}.dates span{color:var(--mut);text-align:right}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-size:14px;margin:0 0 14px;color:var(--mut)}
+input{width:100%;margin-top:6px;padding:13px 12px;border-radius:10px;border:1px solid var(--line);background:#0e0e14;color:var(--ink);font-size:16px}
+input:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:var(--ac);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.msg{margin-top:14px;font-size:15px}.err{color:#ff8a8a}
+.ok{text-align:center;padding:28px 8px}.ok h2{margin:0 0 8px}
+small{display:block;color:var(--mut);margin-top:16px;text-align:center}
+</style></head><body><main>
+<span class="tag">Intech Cursos &middot; Empregabilidade</span>
+<h1>IFMA Empreende</h1>
+<p class="lead">Inscreva-se para participar. Vagas limitadas.</p>
+<div class="dates">
+<div><b>Quarta, 09/12</b><span>15h às 17h</span></div>
+<div><b>Sexta, 11/12</b><span>15h às 17h</span></div>
+<div><b>Sábado, 12/12</b><span>9h às 11h</span></div>
+</div>
+<form id="f" autocomplete="on">
+<label>Nome completo<input name="nome" required maxlength="120" autocomplete="name"></label>
+<label>WhatsApp (com DDD)<input name="whatsapp" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="(98) 99999-9999"></label>
+<label>E-mail (opcional)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+<label>Turma ou curso na Intech (opcional)<input name="curso" maxlength="120"></label>
+<div class="hp" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
+<button id="b" type="submit">Quero me inscrever</button>
+<div class="msg err" id="e"></div>
+</form>
+<div class="ok" id="ok" hidden><h2>Inscrição registrada!</h2><p>Nos vemos nos encontros do IFMA Empreende.</p></div>
+<small>Intech Cursos</small>
+<script>
+var URL_API='https://script.google.com/macros/s/AKfycbwLeLZzP93SyJio-8r_e-to4mfKaGkvToVe7jnEX7Gh-7PHz3mWEQEZgiZEjuPDcoj4NA/exec';
+var f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e');
+f.addEventListener('submit',function(ev){ev.preventDefault();e.textContent='';
+var d=new FormData(f);var digits=String(d.get('whatsapp')||'').replace(/\D/g,'');
+if(digits.length<10){e.textContent='Confira o WhatsApp com DDD.';return}
+b.disabled=true;b.textContent='Enviando...';
+fetch(URL_API,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){
+f.hidden=true;document.getElementById('ok').hidden=false;window.scrollTo(0,0)
+}).catch(function(){b.disabled=false;b.textContent='Quero me inscrever';e.textContent='Não foi possível enviar. Tente de novo.'})});
+</script></main></body></html>
