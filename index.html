@@ -32,7 +32,8 @@ small{display:block;color:var(--mut);margin-top:16px;text-align:center}
 <div><b>Sexta, 11/12</b><span>15h às 17h</span></div>
 <div><b>Sábado, 12/12</b><span>9h às 11h</span></div>
 </div>
-<form id="f" autocomplete="on">
+<iframe name="fr" id="fr" hidden title="envio"></iframe>
+<form id="f" method="POST" target="fr" autocomplete="on">
 <label>Nome completo<input name="nome" required maxlength="120" autocomplete="name"></label>
 <label>WhatsApp (com DDD)<input name="whatsapp" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="(98) 99999-9999"></label>
 <label>E-mail (opcional)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
@@ -45,12 +46,11 @@ small{display:block;color:var(--mut);margin-top:16px;text-align:center}
 <small>Intech Cursos</small>
 <script>
 var URL_API='https://script.google.com/macros/s/AKfycbwLeLZzP93SyJio-8r_e-to4mfKaGkvToVe7jnEX7Gh-7PHz3mWEQEZgiZEjuPDcoj4NA/exec';
-var f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e');
-f.addEventListener('submit',function(ev){ev.preventDefault();e.textContent='';
-var d=new FormData(f);var digits=String(d.get('whatsapp')||'').replace(/\D/g,'');
-if(digits.length<10){e.textContent='Confira o WhatsApp com DDD.';return}
-b.disabled=true;b.textContent='Enviando...';
-fetch(URL_API,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){
-f.hidden=true;document.getElementById('ok').hidden=false;window.scrollTo(0,0)
-}).catch(function(){b.disabled=false;b.textContent='Quero me inscrever';e.textContent='Não foi possível enviar. Tente de novo.'})});
+var f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e'),fr=document.getElementById('fr'),sent=false;
+f.action=URL_API;
+f.addEventListener('submit',function(ev){e.textContent='';
+var digits=String(f.whatsapp.value||'').replace(/\D/g,'');
+if(digits.length<10){ev.preventDefault();e.textContent='Confira o WhatsApp com DDD.';return}
+sent=true;b.disabled=true;b.textContent='Enviando...'});
+fr.addEventListener('load',function(){if(!sent)return;f.hidden=true;document.getElementById('ok').hidden=false;window.scrollTo(0,0)});
 </script></main></body></html>
