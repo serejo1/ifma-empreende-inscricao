@@ -34,7 +34,6 @@ small{display:block;color:var(--mut);margin-top:16px;text-align:center}
 <div><b>Sexta, 11/12</b><span>15h às 17h</span></div>
 <div><b>Sábado, 12/12</b><span>9h às 11h</span></div>
 </div>
-<iframe name="fr" id="fr" hidden title="envio"></iframe>
 <div class="dates mods"><div><b>Módulos do curso</b><span></span></div>
 <div><b>Módulo 1</b><span>O que é o mundo do Trabalho?</span></div>
 <div><b>Módulo 2</b><span>Projeto de vida</span></div>
@@ -44,7 +43,7 @@ small{display:block;color:var(--mut);margin-top:16px;text-align:center}
 <div><b>Carga horária total</b><span>6h</span></div>
 <div><b>Certificado</b><span>emitido pelo IFMA</span></div>
 </div>
-<form id="f" method="POST" target="fr" autocomplete="on">
+<form id="f" autocomplete="on">
 <label>Nome completo<input name="nome" required maxlength="120" autocomplete="name"></label>
 <label>WhatsApp (com DDD)<input name="whatsapp" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="(98) 99999-9999"></label>
 <label>E-mail (opcional)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
@@ -59,8 +58,7 @@ small{display:block;color:var(--mut);margin-top:16px;text-align:center}
 <small>Intech Cursos</small>
 <script>
 var URL_API='https://script.google.com/macros/s/AKfycbwLeLZzP93SyJio-8r_e-to4mfKaGkvToVe7jnEX7Gh-7PHz3mWEQEZgiZEjuPDcoj4NA/exec';
-var f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e'),fr=document.getElementById('fr'),sent=false;
-f.action=URL_API;
+var f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e');
 fetch(URL_API).then(function(r){return r.json()}).then(function(d){if(d&&d.total>=30){f.hidden=true;document.getElementById('full').hidden=false}}).catch(function(){});
 function fail(){b.disabled=false;b.textContent='Quero me inscrever';e.textContent='Não foi possível confirmar sua inscrição. Verifique sua conexão e tente de novo.'}
 function showFull(){f.hidden=true;document.getElementById('full').hidden=false;window.scrollTo(0,0)}
@@ -68,11 +66,12 @@ f.addEventListener('submit',function(ev){ev.preventDefault();e.textContent='';
 var digits=String(f.whatsapp.value||'').replace(/\D/g,'');
 if(digits.length<10){e.textContent='Confira o WhatsApp com DDD.';return}
 b.disabled=true;b.textContent='Enviando...';
-var q='?nome='+encodeURIComponent(f.nome.value)+'&whatsapp='+encodeURIComponent(f.whatsapp.value)+'&email='+encodeURIComponent(f.email.value)+'&curso='+encodeURIComponent(f.curso.value)+'&site='+encodeURIComponent(f.site.value);
+var body=JSON.stringify({nome:f.nome.value,whatsapp:f.whatsapp.value,email:f.email.value,curso:f.curso.value,site:f.site.value,ciente:f.ciente.checked?'sim':''});
 var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},30000);
-fetch(URL_API+q,{signal:ctl.signal}).then(function(r){return r.json()}).then(function(r){clearTimeout(t);
+fetch(URL_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,signal:ctl.signal}).then(function(r){return r.json()}).then(function(r){clearTimeout(t);
 if(r.ok){f.hidden=true;document.getElementById('ok').hidden=false;window.scrollTo(0,0)}
 else if(r.full){showFull()}
+else if(r.error==='ciente'){b.disabled=false;b.textContent='Quero me inscrever';e.textContent='Marque a concordância para se inscrever.'}
 else if(r.error==='dados'){b.disabled=false;b.textContent='Quero me inscrever';e.textContent='Confira seu nome e WhatsApp com DDD.'}
 else fail()}).catch(function(){clearTimeout(t);fail()})});
 </script></main></body></html>
